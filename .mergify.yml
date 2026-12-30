@@ -1,3 +1,12 @@
+merge_protections_settings:
+  auto_merge_conditions:
+    - base = release
+merge_protections:
+  - name: release needs a review
+    if:
+      - base = release
+    success_conditions:
+      - "#approved-reviews-by >= 1"
 pull_request_rules:
   - name: copy docs fixes to the release branch
     conditions:
@@ -8,4 +17,3 @@ pull_request_rules:
       copy:
         branches:
           - release
-          - same
